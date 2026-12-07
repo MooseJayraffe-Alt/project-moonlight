@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://mquu4obimx0q"]
+
+[ext_resource type="Shader" uid="uid://cth2inop2cmx0" path="res://skybox.gdshader" id="1_hs16b"]
+[ext_resource type="Texture2D" uid="uid://d2luh6d7ya86b" path="res://assets/textures/skyboxes/Dawn/vz_dawn_front.png" id="2_hs16b"]
+[ext_resource type="Texture2D" uid="uid://cg2t5w8x365ve" path="res://assets/textures/skyboxes/Dawn/vz_dawn_down.png" id="3_btxqx"]
+[ext_resource type="Texture2D" uid="uid://c12kc252k666" path="res://assets/textures/skyboxes/Dawn/vz_dawn_up.png" id="3_hs16b"]
+[ext_resource type="Texture2D" uid="uid://b87ipw8q7k426" path="res://assets/textures/skyboxes/Dawn/vz_dawn_back.png" id="4_cljsr"]
+[ext_resource type="Texture2D" uid="uid://cldhfgynm3eda" path="res://assets/textures/skyboxes/Dawn/vz_dawn_left.png" id="5_xbw1t"]
+[ext_resource type="Texture2D" uid="uid://csh8c6ptsqsg4" path="res://assets/textures/skyboxes/Dawn/vz_dawn_right.png" id="6_wxv3s"]
+[ext_resource type="Script" uid="uid://dn7p2kn3edsxy" path="res://moosnpc.gd" id="8_st8m1"]
+[ext_resource type="PackedScene" uid="uid://de46dcckryoru" path="res://scenes/count_to_three.tscn" id="9_op05d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0an3"]
+shader = ExtResource("1_hs16b")
+shader_parameter/front = ExtResource("4_cljsr")
+shader_parameter/back = ExtResource("2_hs16b")
+shader_parameter/left = ExtResource("5_xbw1t")
+shader_parameter/right = ExtResource("6_wxv3s")
+shader_parameter/top = ExtResource("3_hs16b")
+shader_parameter/bottom = ExtResource("3_btxqx")
+
+[sub_resource type="Sky" id="Sky_c7s6e"]
+sky_material = SubResource("ShaderMaterial_e0an3")
+
+[sub_resource type="Environment" id="Environment_sq6lb"]
+background_mode = 2
+sky = SubResource("Sky_c7s6e")
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_c7s6e"]
+
+[sub_resource type="Compositor" id="Compositor_wijl4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sq6lb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sq6lb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sq6lb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_310fs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q5wm5"]
+
+[node name="dm_moos2" type="Node3D" unique_id=22246551]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1350146808]
+environment = SubResource("Environment_sq6lb")
+camera_attributes = SubResource("CameraAttributesPhysical_c7s6e")
+compositor = SubResource("Compositor_wijl4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=177800645]
+light_bake_mode = 1
+shadow_enabled = true
+
+[node name="Floor" type="Node3D" parent="." unique_id=437434508]
+transform = Transform3D(150, 0, 0, 0, -2, 2.264937e-05, 0, -3.019916e-07, -150, 0, -1.2, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=2092497301]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, -7.1054274e-15, 0, 7.1054274e-15, 0.99999994, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_sq6lb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=531098474]
+shape = SubResource("BoxShape3D_sq6lb")
+debug_color = Color(0.95529515, 2.3102762e-06, 0.5465051, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/StaticBody3D" unique_id=619939180]
+mesh = SubResource("BoxMesh_sq6lb")
+
+[node name="TestTarget" type="Node3D" parent="." unique_id=1978450408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7457887, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="TestTarget" unique_id=38823702]
+script = ExtResource("8_st8m1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestTarget/StaticBody3D" unique_id=196536496]
+mesh = SubResource("BoxMesh_310fs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestTarget/StaticBody3D" unique_id=1266321558]
+shape = SubResource("BoxShape3D_q5wm5")
+
+[node name="CountToThree2" parent="." unique_id=632566566 instance=ExtResource("9_op05d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.108, -0.206, -6.576)

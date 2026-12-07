@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://5eh8aiwjj55l"]
+
+[ext_resource type="PackedScene" uid="uid://djmt37lnt20v" path="res://scenes/loading_screen.tscn" id="1_s3esy"]
+[ext_resource type="Script" uid="uid://chqokasj27pq0" path="res://scripts/systems/maps/map_loader.gd" id="2_72e8q"]
+[ext_resource type="PackedScene" uid="uid://b0ix5e0ecsle0" path="res://scenes/map.tscn" id="3_0rdsr"]
+[ext_resource type="PackedScene" uid="uid://mquu4obimx0q" path="res://scenes/map2.tscn" id="4_ipu61"]
+
+[node name="Node3D" type="Node3D" unique_id=431358189]
+
+[node name="MapContainer" type="Node3D" parent="." unique_id=940545677]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=429998399]
+layer = 100
+
+[node name="LoadingScreen" parent="UI" unique_id=350553434 instance=ExtResource("1_s3esy")]
+
+[node name="MapLoader" type="Node" parent="." unique_id=873073187]
+script = ExtResource("2_72e8q")
+test_map_1 = ExtResource("3_0rdsr")
+test_map_2 = ExtResource("4_ipu61")

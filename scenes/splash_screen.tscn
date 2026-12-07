@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bmoqgn5krb8v4"]
+
+[ext_resource type="Script" uid="uid://pxyv53mnxurv" path="res://scripts/UI/splash_screen.gd" id="1_el3v4"]
+[ext_resource type="VideoStream" uid="uid://elucawfmmj6n" path="res://assets/videos/splash.ogv" id="1_ty3ja"]
+
+[node name="Control" type="Control" unique_id=882207187]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_el3v4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=94547116]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1399977798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_ty3ja")
+autoplay = true

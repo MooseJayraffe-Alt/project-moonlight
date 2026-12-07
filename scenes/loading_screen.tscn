@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://djmt37lnt20v"]
+
+[ext_resource type="Script" uid="uid://drwqipqgtygsb" path="res://scripts/UI/loading.gd" id="1_hprjd"]
+[ext_resource type="Texture2D" uid="uid://dbyvoh2dcy7si" path="res://assets/textures/decals/images.jpg" id="2_hprjd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq6lb"]
+bg_color = Color(0, 0, 0, 0.1764706)
+
+[sub_resource type="SystemFont" id="SystemFont_htrc2"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="FontVariation" id="FontVariation_mggpi"]
+base_font = SubResource("SystemFont_htrc2")
+variation_embolden = 0.51
+
+[sub_resource type="SystemFont" id="SystemFont_fgney"]
+font_names = PackedStringArray("Lucida Console")
+
+[sub_resource type="SystemFont" id="SystemFont_pa1l2"]
+font_names = PackedStringArray("Bahnschrift")
+hinting = 2
+
+[sub_resource type="SystemFont" id="SystemFont_mggpi"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="SystemFont" id="SystemFont_weff3"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="SystemFont" id="SystemFont_401ed"]
+font_names = PackedStringArray("Bahnschrift")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38ncu"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 0)
+border_blend = true
+shadow_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrdmd"]
+bg_color = Color(0, 0.7228146, 0.27470392, 1)
+corner_detail = 16
+
+[node name="LoadingScreen" type="Control" unique_id=350553434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hprjd")
+
+[node name="Background" type="ColorRect" parent="." unique_id=431980284]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15494585, 0.027211972, 0.4425966, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1306138004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainContainer" type="HBoxContainer" parent="Background/CenterContainer" unique_id=617863449]
+custom_minimum_size = Vector2(1200, 650)
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="TextureRect" type="TextureRect" parent="Background/CenterContainer/MainContainer" unique_id=2032033471]
+custom_minimum_size = Vector2(1200, 500)
+layout_mode = 2
+texture = ExtResource("2_hprjd")
+stretch_mode = 6
+
+[node name="InformationPanel" type="PanelContainer" parent="Background/CenterContainer/MainContainer" unique_id=1531300184]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq6lb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer/MainContainer/InformationPanel" unique_id=2064545184]
+custom_minimum_size = Vector2(530, 500)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 75)
+offset_transform_scale = Vector2(0.9, 0.9)
+theme_override_constants/separation = 25
+
+[node name="MapName2" type="Label" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=712585353]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_mggpi")
+theme_override_font_sizes/font_size = 70
+text = "Now Loading.."
+horizontal_alignment = 1
+uppercase = true
+
+[node name="MapName" type="Label" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=2126449063]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_fgney")
+theme_override_font_sizes/font_size = 50
+text = "\"dm_crossfire\""
+horizontal_alignment = 1
+
+[node name="GameMode" type="Label" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=240620898]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_pa1l2")
+theme_override_font_sizes/font_size = 70
+text = "moos_deathmatch"
+horizontal_alignment = 1
+
+[node name="ServerInfo" type="Label" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=1253163842]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_mggpi")
+theme_override_font_sizes/font_size = 48
+text = "0/16 Players"
+horizontal_alignment = 1
+
+[node name="LoadingStatus" type="Label" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=1636062418]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_weff3")
+theme_override_font_sizes/font_size = 48
+text = "Loading World..."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Background/CenterContainer/MainContainer/InformationPanel/VBoxContainer" unique_id=198415745]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_401ed")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/background = SubResource("StyleBoxFlat_38ncu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jrdmd")
